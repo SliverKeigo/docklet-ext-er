@@ -1,0 +1,90 @@
+{
+  "id": "er-diagram",
+  "name": "ER 关系图",
+  "description": "基于 Sugiyama 分层排版与正交避障走线的交互式 ER 关系图，支持导出 PNG / SVG / Markdown / Mermaid",
+  "version": "0.1.0",
+  "apiVersion": "0.1.0",
+  "executable": "docklet-ext-er",
+  "commands": [
+    {
+      "id": "schema-er",
+      "label": "查看 ER 关系图",
+      "description": "自动排版当前模式的全部表与外键关联",
+      "slot": "schema",
+      "display": "tab",
+      "inputs": ["schemaMetadata"],
+      "options": [
+        {
+          "key": "direction",
+          "label": "排版方向",
+          "type": "select",
+          "default": "LR",
+          "choices": [
+            { "value": "LR", "label": "左 → 右" },
+            { "value": "TB", "label": "上 → 下" }
+          ]
+        },
+        {
+          "key": "columnMode",
+          "label": "显示字段",
+          "type": "select",
+          "default": "compact",
+          "choices": [
+            { "value": "keys", "label": "主外键" },
+            { "value": "compact", "label": "核心列" },
+            { "value": "all", "label": "全部列" }
+          ]
+        },
+        {
+          "key": "showIsolated",
+          "label": "显示无外键关联的孤立表",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "table-er",
+      "label": "查看关联 ER 图",
+      "description": "聚焦当前表及其上下游外键关联表",
+      "slot": "table",
+      "display": "tab",
+      "inputs": ["schemaMetadata"],
+      "options": [
+        {
+          "key": "focusHops",
+          "label": "关联深度",
+          "type": "select",
+          "default": "1",
+          "choices": [
+            { "value": "1", "label": "直接关联（1 跳）" },
+            { "value": "2", "label": "二级关联（2 跳）" },
+            { "value": "all", "label": "整个模式" }
+          ]
+        },
+        {
+          "key": "direction",
+          "label": "排版方向",
+          "type": "select",
+          "default": "LR",
+          "choices": [
+            { "value": "LR", "label": "左 → 右" },
+            { "value": "TB", "label": "上 → 下" }
+          ]
+        },
+        {
+          "key": "columnMode",
+          "label": "显示字段",
+          "type": "select",
+          "default": "compact",
+          "choices": [
+            { "value": "keys", "label": "主外键" },
+            { "value": "compact", "label": "核心列" },
+            { "value": "all", "label": "全部列" }
+          ]
+        }
+      ]
+    }
+  ],
+  "settings": []
+}
