@@ -2,7 +2,7 @@
   "id": "er-diagram",
   "name": "ER 关系图",
   "description": "基于 Sugiyama 分层排版与正交避障走线的交互式 ER 关系图，支持导出 PNG / SVG / Markdown / Mermaid",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "apiVersion": "0.1.0",
   "executable": "docklet-ext-er",
   "commands": [
